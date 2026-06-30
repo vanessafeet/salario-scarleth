@@ -396,6 +396,7 @@ button{
 
 
 
+
 </tbody>
 
 </table>
@@ -438,6 +439,142 @@ function calcularTotales() {
 
 calcularTotales();
 </script>
+
+
+
+<!---------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
+
+<!-- SEGUNDA TABLA -->
+
+<h1 style="margin-top:40px;text-align:center;">
+  EL SALARIO DE SCARLETH MADELINE
+</h1>
+
+<div class="card">
+
+<table id="tabla2">
+
+<thead>
+<tr>
+  <th>Nombre</th>
+  <th>Ganancia</th>
+  <th>Nombre</th>
+  <th>Ganancia</th>
+  <th>Fecha</th>
+  <th>Minutos</th>
+  <th>Método</th>
+  <th>Estado</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+  <td>Scarleth Madeline</td>
+  <td>$10.00</td>
+  <td>Mike Rosales</td>
+  <td>$0.00</td>
+  <td>27/06/2026</td>
+  <td>5 minutos </td>
+  <td>PayPal</td>
+  <td>En Espera</td>
+</tr>
+
+
+<tr>
+  <td>Scarleth Madeline</td>
+  <td>$5.00</td>
+  <td>Mike Rosales</td>
+  <td>$0.00</td>
+  <td>27/06/2026</td>
+  <td>5 minutos </td>
+  <td>PayPal</td>
+  <td>En Espera</td>
+</tr>
+
+<tr>
+  <td>Scarleth Madeline</td>
+  <td>$8.00</td>
+  <td>Mike Rosales</td>
+  <td>$0.00</td>
+  <td>27/06/2026</td>
+  <td>***********</td>
+  <td>PayPal</td>
+  <td>En Espera</td>
+</tr>
+
+
+<tr>
+  <td>Scarleth Madeline</td>
+  <td>$7.00</td>
+  <td>Mike Rosales</td>
+  <td>$0.00</td>
+  <td>27/06/2026</td>
+  <td>***********</td>
+  <td>PayPal</td>
+  <td>En Espera</td>
+</tr>
+
+<tr>
+  <td>Scarleth Madeline</td>
+  <td>$10.00</td>
+  <td>Mike Rosales</td>
+  <td>$0.00</td>
+  <td>30/06/2026</td>
+  <td>***********</td>
+  <td>PayPal</td>
+  <td>En Espera</td>
+</tr>
+
+
+
+</tbody>
+
+</table>
+
+</div>
+
+<button id="total-scarleth2"></button>
+<button id="total-mike2"></button>
+
+<script>
+function calcularTotales2() {
+
+  let totalScarleth = 0;
+  let totalMike = 0;
+
+  document.querySelectorAll("#tabla2 tbody tr").forEach(fila => {
+
+    if (fila.children[0].textContent.trim() === "Scarleth Madeline") {
+      totalScarleth += parseFloat(
+        fila.children[1].textContent.replace("$","")
+      );
+    }
+
+    if (fila.children[2].textContent.trim() === "Mike Rosales") {
+      totalMike += parseFloat(
+        fila.children[3].textContent.replace("$","")
+      );
+    }
+
+  });
+
+  document.getElementById("total-scarleth2").textContent =
+    "Total de Scarleth Madeline: $" + totalScarleth.toFixed(2);
+
+  document.getElementById("total-mike2").textContent =
+    "Total de Mike Rosales: $" + totalMike.toFixed(2);
+}
+
+calcularTotales2();
+</script>
+
+
+
+
+
+
 
 </body>
 </html>
